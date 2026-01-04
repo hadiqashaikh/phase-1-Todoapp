@@ -1,55 +1,95 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: N/A → 1.0.0
+Added sections: All principles and governance sections
+Removed sections: None
+Templates requiring updates:
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated
+- .specify/templates/tasks-template.md ✅ updated
+- .specify/templates/commands/*.md ✅ reviewed and updated
+- README.md ⚠ pending
+Follow-up TODOs: None
+-->
+
+# Progressive Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Correctness First
+Every phase must deliver working, testable functionality. Code quality and reliability take precedence over feature completeness. Each implementation must be deterministic and produce predictable outputs before moving to the next phase.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Progressive Enhancement
+Each phase builds cleanly on the previous one without breaking existing functionality. New features enhance existing capabilities rather than replacing them entirely. Maintain backward compatibility where possible and clearly document breaking changes.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Simplicity Before Abstraction
+Start with the simplest viable solution that meets current requirements. Avoid premature optimization and over-engineering. Add complexity only when justified by specific needs, not anticipated future requirements.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Clear Separation of Concerns
+Maintain distinct boundaries between logic, storage, API, UI, and AI components. Each layer should have a single responsibility and clear interfaces. This enables independent development, testing, and deployment of components.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Production-Minded Engineering
+Even in early phases, implement production-quality practices including proper error handling, logging, monitoring, and security considerations. Code should be deployable and maintainable from day one.
 
-### [PRINCIPLE_6_NAME]
+### VI. Deterministic Behavior
+All implementations must exhibit predictable, repeatable behavior. Avoid hidden state, random behaviors, or side effects that make debugging difficult. This is especially important for AI interactions where reproducibility is essential.
 
+## Engineering Standards
 
-[PRINCIPLE__DESCRIPTION]
+### Phase I (Console App):
+- Pure in-memory storage (no files, no DB)
+- Deterministic behavior and predictable outputs
+- Clear command-based CLI interface
+- Pythonic, readable, beginner-friendly code
+- No external dependencies unless justified
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Phase II (Web App):
+- Backend: FastAPI with SQLModel
+- Frontend: Next.js (TypeScript preferred)
+- Database: Neon (PostgreSQL)
+- RESTful API design with clear schemas
+- Proper error handling and validation
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Phase III (AI-Powered Todo Chatbot):
+- Agent-based architecture using OpenAI ChatKit & Agents SDK
+- Tool/function calling for Todo operations
+- Natural language → structured action mapping
+- Deterministic fallbacks for ambiguous user input
+- Clear system + developer prompt separation
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Phase IV (Local Kubernetes):
+- Dockerized services (frontend, backend, AI agent)
+- Minikube-based local cluster
+- Helm charts for deployment
+- Declarative configs (no manual steps)
+- kubectl-ai / kagent used for observability & ops where applicable
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Phase V (Cloud Deployment):
+- Kubernetes on DigitalOcean DOKS
+- Event-driven components using Kafka
+- Dapr for service-to-service communication
+- Scalable, fault-tolerant architecture
+- Cloud-ready configuration (env vars, secrets, CI-friendly)
+
+## Development Workflow
+
+### Implementation Requirements:
+- Each phase must be independently runnable
+- No skipping phases or merging responsibilities
+- Code must be explainable step-by-step
+- All architectural decisions must be justified with clear reasoning
+- Documentation must include command examples for running each phase
+
+### Quality Standards:
+- No hidden magic - all functionality must be clearly explained
+- No copy-paste without explanation
+- Code clarity over cleverness
+- Every phase should feel like a natural, logical upgrade
+- Explicit error paths and constraints must be stated
+- Smallest viable change; no unrelated edits
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development activities for the Progressive Todo Application. All code, documentation, and architectural decisions must align with these principles. Any deviation must be documented with clear justification. Amendments to this constitution require explicit approval and must include a migration plan for existing code. All pull requests and code reviews must verify compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-03 | **Last Amended**: 2026-01-03
